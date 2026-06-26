@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社CREGG | テクノロジーとデザインで、ビジネスの未来を共創する</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg:      '#07090F',
+                        darkCard:    '#0E1420',
+                        darkBorder:  '#1A2235',
+                        accentCyan:  '#00E5FF',
+                        accentBlue:  '#4D8EFF',
+                        accentTeal:  '#00FFA3',
+                        accentPurple:'#9B6DFF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-glow': 'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,229,255,0.12) 0%, transparent 70%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ===== Base ===== */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { font-size: 16px; }
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #07090F;
+            color: #CBD5E1;
+            overflow-x: hidden;
+        }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #07090F; }
+        ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+        /* ===== Selection ===== */
+        ::selection { background: rgba(0,229,255,0.25); color: #fff; }
+
+        /* ===== Glassmorphism ===== */
+        .glass {
+            background: rgba(14, 20, 32, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        /* ===== Gradient text ===== */
+        .gradient-text {
+            background: linear-gradient(110deg, #00E5FF 0%, #4D8EFF 45%, #9B6DFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-teal {
+            background: linear-gradient(110deg, #00FFA3 0%, #00E5FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== Noise texture overlay ===== */
+        .noise::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* ===== Scroll reveal ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+        .reveal-delay-6 { transition-delay: 0.6s; }
+
+        /* ===== Glow button ===== */
+        .btn-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            background: linear-gradient(110deg, #00E5FF, #4D8EFF);
+            color: #07090F;
+            font-weight: 700;
+            font-size: 0.875rem;
+            letter-spacing: 0.08em;
+            border-radius: 0.625rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, #00FFA3, #00E5FF);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-primary:hover { box-shadow: 0 0 32px rgba(0,229,255,0.4); transform: translateY(-2px); }
+        .btn-primary span { position: relative; z-index: 1; }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            background: transparent;
+            color: #CBD5E1;
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 0.08em;
+            border-radius: 0.625rem;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s ease;
+        }
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(0,229,255,0.4);
+            color: #fff;
+        }
+
+        /* ===== Service card ===== */
+        .service-card {
+            position: relative;
+            background: rgba(14,20,32,0.8);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(0,229,255,0.05), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-card:hover {
+            border-color: rgba(0,229,255,0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,229,255,0.1);
+        }
+
+        /* ===== Icon badge ===== */
+        .icon-badge {
+            width: 3.25rem;
+            height: 3.25rem;
+            border-radius: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover .icon-badge { transform: scale(1.1); }
+
+        /* ===== Section label ===== */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 1.5rem;
+            height: 1px;
+        }
+
+        /* ===== Divider line ===== */
+        .gradient-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,229,255,0.5), transparent);
+        }
+
+        /* ===== Company table row ===== */
+        .info-row {
+            display: grid;
+            grid-template-columns: 8rem 1fr;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            align-items: start;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: #64748B;
+            padding-top: 0.125rem;
+        }
+        .info-value {
+            font-size: 0.9375rem;
+            color: #E2E8F0;
+            line-height: 1.7;
+        }
+
+        /* ===== Floating badge ===== */
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-8px); }
+        }
+        .float-badge {
+            animation: floatY 3s ease-in-out infinite;
+        }
+        .float-badge-slow {
+            animation: floatY 4.5s ease-in-out infinite;
+            animation-delay: 0.8s;
+        }
+
+        /* ===== Scroll indicator ===== */
+        @keyframes scrollDot {
+            0%   { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(1.5rem); opacity: 0; }
+        }
+        .scroll-dot {
+            animation: scrollDot 1.8s ease-in-out infinite;
+        }
+
+        /* ===== Mobile nav ===== */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        #mobile-menu.open {
+            max-height: 20rem;
+        }
+
+        /* ===== Stat counter ===== */
+        .stat-card {
+            background: rgba(14,20,32,0.6);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+        .stat-card:hover { border-color: rgba(0,229,255,0.2); }
+    </style>
+</head>
+<body>
+
+<!-- ========================================================
+     HEADER
+======================================================== -->
+<header id="site-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 glass">
+    <div class="max-w-7xl mx-auto px-6 h-[4.5rem] flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group" aria-label="CREGG ホームへ">
+            <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
+                <svg class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:rotate-[180deg]"
+                     viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="50,8 92,32 92,78 50,96 8,78 8,32"
+                             stroke="url(#logoG)" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logoG" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00E5FF"/>
+                            <stop offset="100%" stop-color="#00FFA3"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="relative z-10 text-white font-black text-lg leading-none">C</span>
+            </div>
+            <div class="flex flex-col leading-none">
+                <span class="text-white font-extrabold tracking-[0.18em] text-base">CREGG</span>
+                <span class="text-[8px] text-slate-500 tracking-[0.22em] mt-[3px]">CO-CREATION GROUP</span>
+            </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-8 text-[0.8rem] font-semibold tracking-[0.12em]" aria-label="メインナビゲーション">
+            <a href="#hero"     class="text-slate-400 hover:text-accentCyan transition-colors duration-300">HOME</a>
+            <a href="#vision"   class="text-slate-400 hover:text-accentCyan transition-colors duration-300">VISION</a>
+            <a href="#services" class="text-slate-400 hover:text-accentCyan transition-colors duration-300">SERVICES</a>
+            <a href="#company"  class="text-slate-400 hover:text-accentCyan transition-colors duration-300">COMPANY</a>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white transition-colors p-2 -mr-2"
+                aria-label="メニューを開く" aria-expanded="false">
+            <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div id="mobile-menu" class="md:hidden border-t border-white/5" role="navigation" aria-label="モバイルナビゲーション">
+        <div class="px-6 py-5 flex flex-col gap-1">
+            <a href="#hero"     class="mobile-link text-slate-300 hover:text-accentCyan py-3 text-sm font-semibold tracking-[0.15em] border-b border-white/5 transition-colors">HOME</a>
+            <a href="#vision"   class="mobile-link text-slate-300 hover:text-accentCyan py-3 text-sm font-semibold tracking-[0.15em] border-b border-white/5 transition-colors">VISION</a>
+            <a href="#services" class="mobile-link text-slate-300 hover:text-accentCyan py-3 text-sm font-semibold tracking-[0.15em] border-b border-white/5 transition-colors">SERVICES</a>
+            <a href="#company"  class="mobile-link text-slate-300 hover:text-accentCyan py-3 text-sm font-semibold tracking-[0.15em] transition-colors">COMPANY</a>
+        </div>
+    </div>
+</header>
+
+
+<!-- ========================================================
+     HERO
+======================================================== -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center pt-[4.5rem] overflow-hidden noise">
+    <!-- Canvas network -->
+    <canvas id="hero-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-70"></canvas>
+
+    <!-- Ambient glows -->
+    <div class="absolute top-0 left-0 w-full h-full bg-hero-glow z-0 pointer-events-none"></div>
+    <div class="absolute top-1/3 left-1/4  w-[32rem] h-[32rem] bg-accentBlue/8  rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/5 w-[28rem] h-[28rem] bg-accentPurple/8 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-darkBg to-transparent pointer-events-none z-1"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col items-center text-center">
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-white/[0.04] border border-white/10 rounded-full px-4 py-2 mb-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-accentTeal animate-pulse"></span>
+            <span class="text-[0.65rem] font-bold tracking-[0.25em] text-accentTeal uppercase">
+                Web &nbsp;/&nbsp; System &nbsp;/&nbsp; Creative Studio
+            </span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-[2.6rem] sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-[1.1] mb-7 max-w-5xl">
+            テクノロジーとデザインで<br>
+            <span class="gradient-text">ビジネスの未来</span>を実装する。
+        </h1>
+
+        <!-- Sub copy -->
+        <p class="text-slate-400 text-base md:text-lg max-w-3xl leading-[1.9] mb-12 font-light">
+            株式会社CREGGは、システム構築・アプリ開発から知財戦略まで一気通貫で支援。<br class="hidden sm:block">
+            あなたの事業を次のステージへ引き上げる最適なデジタルソリューションを共創します。
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+            <a href="#services" class="btn-primary">
+                <span>事業内容を見る</span>
+                <span><i class="fa-solid fa-arrow-down text-xs"></i></span>
+            </a>
+            <a href="#vision" class="btn-ghost">
+                CREGGについて
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="text-[0.6rem] tracking-[0.3em] text-slate-500 uppercase">Scroll</span>
+            <div class="w-px h-10 bg-gradient-to-b from-accentCyan/60 to-transparent relative overflow-hidden">
+                <div class="scroll-dot absolute top-0 left-0 w-full h-3 bg-accentCyan rounded-full"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     VISION
+======================================================== -->
+<section id="vision" class="py-28 md:py-36 relative bg-darkBg">
+    <!-- Subtle top border -->
+    <div class="gradient-line absolute top-0 inset-x-0"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+            <!-- Text (left) -->
+            <div class="lg:col-span-7 space-y-8 reveal">
+                <div>
+                    <p class="section-label text-accentCyan before:bg-accentCyan">Vision</p>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-[1.2] mt-1">
+                        事業推進の、<br>力強いエンジンとして。
+                    </h2>
+                </div>
+
+                <div class="space-y-5 text-slate-300 text-[0.9375rem] leading-[1.9] font-light">
+                    <p>
+                        今日のビジネス環境において、システムやソフトウェアは単なるツールではありません。
+                        事業を拡大し、独自の価値を創造するための最大の「資産」です。
+                    </p>
+                    <p>
+                        株式会社CREGGは、先進的なコンピュータ・インターネットシステム構築をはじめ、
+                        プラットフォーム運営、デザイン、さらには知的財産（著作権・意匠権など）の
+                        戦略的活用までを一貫してカバー。
+                    </p>
+                    <p>
+                        単なる開発会社ではなく、企業や個人事業主の皆様のビジネスアイデアを
+                        強力にバックアップする共創パートナーとして伴走します。
+                    </p>
+                </div>
+
+                <!-- Strength pillars -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                    <div class="stat-card reveal reveal-delay-1">
+                        <div class="text-accentCyan text-2xl mb-3"><i class="fa-solid fa-microchip"></i></div>
+                        <h4 class="text-white font-bold text-sm mb-2">一気通貫の開発</h4>
+                        <p class="text-[0.75rem] text-slate-500 leading-relaxed">企画・構築から運用・知財保護まで内包</p>
+                    </div>
+                    <div class="stat-card reveal reveal-delay-2">
+                        <div class="text-accentPurple text-2xl mb-3"><i class="fa-solid fa-palette"></i></div>
+                        <h4 class="text-white font-bold text-sm mb-2">優れたデザイン</h4>
+                        <p class="text-[0.75rem] text-slate-500 leading-relaxed">高いUXと美的ブランドアイデンティティ</p>
+                    </div>
+                    <div class="stat-card reveal reveal-delay-3">
+                        <div class="text-accentTeal text-2xl mb-3"><i class="fa-solid fa-handshake"></i></div>
+                        <h4 class="text-white font-bold text-sm mb-2">事業推進に特化</h4>
+                        <p class="text-[0.75rem] text-slate-500 leading-relaxed">収益化と課題解決を最優先にコンサル</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual (right) -->
+            <div class="lg:col-span-5 flex justify-center items-center reveal">
+                <div class="relative w-full max-w-[22rem] aspect-square">
+                    <!-- Outer rings -->
+                    <div class="absolute inset-0 rounded-full border border-dashed border-accentCyan/15 animate-[spin_50s_linear_infinite]"></div>
+                    <div class="absolute inset-5 rounded-full border border-accentPurple/20 animate-[spin_28s_linear_infinite_reverse]"></div>
+                    <div class="absolute inset-10 rounded-full border border-accentTeal/10 animate-[spin_18s_linear_infinite]"></div>
+
+                    <!-- Center card -->
+                    <div class="absolute inset-14 rounded-3xl bg-gradient-to-tr from-accentCyan/8 to-accentPurple/8 backdrop-blur-md border border-white/8 flex items-center justify-center shadow-2xl">
+                        <svg class="w-1/2 h-1/2" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 10 L85 30 L85 70 L50 90 L15 70 L15 30 Z"
+                                  stroke="url(#vG)" stroke-width="3.5" stroke-linejoin="round"/>
+                            <path d="M50 10 V90" stroke="url(#vG)" stroke-dasharray="4 4" opacity="0.6"/>
+                            <path d="M15 30 L85 70" stroke="url(#vG)" stroke-dasharray="4 4" opacity="0.6"/>
+                            <path d="M15 70 L85 30" stroke="url(#vG)" stroke-dasharray="4 4" opacity="0.6"/>
+                            <circle cx="50" cy="50" r="10" fill="#07090F" stroke="#00FFA3" stroke-width="2.5"/>
+                            <circle cx="50" cy="50" r="3" fill="#00FFA3"/>
+                            <defs>
+                                <linearGradient id="vG" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00E5FF"/>
+                                    <stop offset="100%" stop-color="#9B6DFF"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Floating badges -->
+                    <div class="float-badge absolute top-8 right-8 w-11 h-11 rounded-xl bg-darkCard border border-white/10 shadow-xl flex items-center justify-center">
+                        <i class="fa-solid fa-code text-accentCyan text-sm"></i>
+                    </div>
+                    <div class="float-badge-slow absolute bottom-8 left-8 w-11 h-11 rounded-full bg-darkCard border border-white/10 shadow-xl flex items-center justify-center">
+                        <i class="fa-solid fa-lightbulb text-accentTeal text-sm"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     SERVICES
+======================================================== -->
+<section id="services" class="py-28 md:py-36 relative">
+    <div class="gradient-line absolute top-0 inset-x-0"></div>
+    <div class="gradient-line absolute bottom-0 inset-x-0"></div>
+
+    <!-- Background accent -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_50%,rgba(77,142,255,0.04),transparent)] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Section header -->
+        <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+            <p class="section-label text-accentPurple before:bg-accentPurple justify-center">What We Do</p>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-1 mb-5">
+                事業領域
+            </h2>
+            <div class="h-px w-16 bg-gradient-to-r from-accentCyan to-accentPurple mx-auto mb-6"></div>
+            <p class="text-slate-400 text-sm leading-[1.9]">
+                コンピュータシステムの構築からアプリの企画開発、プラットフォームの運営、デザイン、<br>そしてコンサルティングまで。多角的なアプローチでお客様を強力に後押しします。
+            </p>
+        </div>
+
+        <!-- Service cards grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- SERVICE 1 -->
+            <div class="service-card reveal reveal-delay-1">
+                <div class="icon-badge bg-accentCyan/10 text-accentCyan">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <h3 class="text-[1.0625rem] font-bold text-white mb-3">システム＆インフラ構築</h3>
+                <p class="text-slate-400 text-sm leading-[1.85]">
+                    コンピュータ及びインターネットに関する高度なシステム構築。
+                    スケーラビリティ・セキュリティ・安定性を重視したバックエンド設計を提供します。
+                </p>
+                <span class="block mt-6 text-[0.65rem] text-slate-600 font-bold tracking-[0.2em] uppercase">System Architecture</span>
+            </div>
+
+            <!-- SERVICE 2 -->
+            <div class="service-card reveal reveal-delay-2">
+                <div class="icon-badge bg-accentBlue/10 text-accentBlue">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <h3 class="text-[1.0625rem] font-bold text-white mb-3">アプリ＆ソフトウェア開発</h3>
+                <p class="text-slate-400 text-sm leading-[1.85]">
+                    アプリケーション・ソフトウェアの企画・設計・開発・販売・保守管理。
+                    Webアプリ・ネイティブアプリなど、ビジネスに直結する体験をカタチにします。
+                </p>
+                <span class="block mt-6 text-[0.65rem] text-slate-600 font-bold tracking-[0.2em] uppercase">Application & Software</span>
+            </div>
+
+            <!-- SERVICE 3 -->
+            <div class="service-card reveal reveal-delay-3">
+                <div class="icon-badge bg-accentTeal/10 text-accentTeal">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3 class="text-[1.0625rem] font-bold text-white mb-3">プラットフォームサービス</h3>
+                <p class="text-slate-400 text-sm leading-[1.85]">
+                    インターネット上での自社・他社プラットフォーム各種サービスの企画・開発・管理・運営。
+                    スケールするエコシステムを創出・提供します。
+                </p>
+                <span class="block mt-6 text-[0.65rem] text-slate-600 font-bold tracking-[0.2em] uppercase">Platform Service</span>
+            </div>
+
+            <!-- SERVICE 4 -->
+            <div class="service-card reveal reveal-delay-4">
+                <div class="icon-badge bg-accentPurple/10 text-accentPurple">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="text-[1.0625rem] font-bold text-white mb-3">ウェブサイト＆プロダクトデザイン</h3>
+                <p class="text-slate-400 text-sm leading-[1.85]">
+                    コーポレートサイト・ECサイト・各種プロダクト・ブランドアイデンティティの
+                    企画・デザイン・制作・管理・販売を行っています。
+                </p>
+                <span class="block mt-6 text-[0.65rem] text-slate-600 font-bold tracking-[0.2em] uppercase">Design & Creative</span>
+            </div>
+
+            <!-- SERVICE 5 -->
+            <div class="service-card reveal reveal-delay-5">
+                <div class="icon-badge bg-accentCyan/10 text-accentCyan">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-[1.0625rem] font-bold text-white mb-3">知的財産戦略＆ライセンス</h3>
+                <p class="text-slate-400 text-sm leading-[1.85]">
+                    著作権・意匠権などの知的財産権の創作・権利設定・実施・利用許諾・維持・管理・売買。
+                    創造した技術とデザインの価値を法的に最大化・保護します。
+                </p>
+                <span class="block mt-6 text-[0.65rem] text-slate-600 font-bold tracking-[0.2em] uppercase">Intellectual Property</span>
+            </div>
+
+            <!-- SERVICE 6 -->
+            <div class="service-card reveal reveal-delay-6">
+                <div class="icon-badge bg-accentTeal/10 text-accentTeal">
+                    <i class="fa-solid fa-users-gear"></i>
+                </div>
+                <h3 class="text-[1.0625rem] font-bold text-white mb-3">人材開発＆プロフェッショナル紹介</h3>
+                <p class="text-slate-400 text-sm leading-[1.85]">
+                    人材の育成・活用・募集・雇用に関する調査・情報提供サービス。
+                    有料職業紹介事業・労働者派遣事業を通じ、最適な人材とのマッチングを促進します。
+                </p>
+                <span class="block mt-6 text-[0.65rem] text-slate-600 font-bold tracking-[0.2em] uppercase">Talent Solution</span>
+            </div>
+
+            <!-- SERVICE 7 — Full width consulting -->
+            <div class="md:col-span-2 lg:col-span-3 service-card reveal" style="background: linear-gradient(135deg, rgba(14,20,32,0.9) 0%, rgba(14,20,40,0.9) 100%);">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                    <div class="icon-badge bg-gradient-to-br from-accentCyan/20 to-accentPurple/20 text-white shrink-0 mb-0 w-16 h-16 rounded-2xl text-2xl">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white mb-2">事業推進コンサルティング</h3>
+                        <p class="text-slate-400 text-sm leading-[1.85] max-w-3xl">
+                            上記サービスすべてに関わるコンサルティングおよび付帯関連事業。<br>
+                            デジタル化・知財化・採用といった多角的な課題に対し、
+                            確かなソリューションとアプローチを提供します。
+                        </p>
+                    </div>
+                    <span class="text-[0.65rem] text-slate-600 font-bold tracking-[0.2em] uppercase whitespace-nowrap md:self-end">Total Consulting</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     COMPANY
+======================================================== -->
+<section id="company" class="py-28 md:py-36 relative bg-darkBg">
+    <div class="gradient-line absolute top-0 inset-x-0"></div>
+
+    <!-- Ambient glows -->
+    <div class="absolute top-10 left-10 w-72 h-72 bg-accentCyan/4 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-72 h-72 bg-accentPurple/4 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+            <!-- Section title (left) -->
+            <div class="lg:col-span-4 space-y-4 reveal">
+                <p class="section-label text-accentTeal before:bg-accentTeal">Company Profile</p>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mt-1">会社情報</h2>
+                <div class="h-px w-16 bg-accentTeal mt-6 mb-6"></div>
+                <p class="text-slate-400 text-sm leading-[1.9]">
+                    株式会社CREGGは、先進的なテクノロジーとクリエイティブなデザインを融合させ、
+                    未来への道筋を切り拓くパートナーです。多様な事業を展開し、
+                    企業のイノベーションに伴走します。
+                </p>
+            </div>
+
+            <!-- Info table (right) -->
+            <div class="lg:col-span-8 reveal">
+                <div class="bg-darkCard border border-white/6 rounded-2xl p-8 md:p-12 shadow-2xl">
+
+                    <div class="info-row">
+                        <span class="info-label">会社名</span>
+                        <span class="info-value font-semibold text-white">株式会社CREGG</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">代表者</span>
+                        <div class="info-value">
+                            <span class="font-semibold text-white">徳重 律夢</span>
+                            <span class="text-slate-500 text-xs ml-2">Ritsu Tokushige</span>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">所在地</span>
+                        <div class="info-value">
+                            <span class="text-white">〒169-0072 東京都新宿区大久保３丁目８番３号 29F</span>
+                            <span class="block text-slate-500 text-xs mt-1">3-8-3 Okubo, Shinjuku-ku, Tokyo, 29F, Japan</span>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">事業内容</span>
+                        <ul class="info-value space-y-2">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-accentCyan text-[0.5rem] mt-[0.35rem] shrink-0"><i class="fa-solid fa-circle"></i></span>
+                                <span>コンピュータ・インターネットのシステム構築</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-accentCyan text-[0.5rem] mt-[0.35rem] shrink-0"><i class="fa-solid fa-circle"></i></span>
+                                <span>アプリケーション・ソフトウェアの企画・開発・制作・販売・保守・管理</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-accentCyan text-[0.5rem] mt-[0.35rem] shrink-0"><i class="fa-solid fa-circle"></i></span>
+                                <span>インターネットにおける各種プラットフォームサービスの企画・提供・運営</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-accentCyan text-[0.5rem] mt-[0.35rem] shrink-0"><i class="fa-solid fa-circle"></i></span>
+                                <span>ウェブサイトおよび各種プロダクトの企画・デザイン・制作・管理</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-accentCyan text-[0.5rem] mt-[0.35rem] shrink-0"><i class="fa-solid fa-circle"></i></span>
+                                <span>著作権・意匠権等の知的財産権の創作・管理・売買・ライセンス業</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-accentCyan text-[0.5rem] mt-[0.35rem] shrink-0"><i class="fa-solid fa-circle"></i></span>
+                                <span>人材の育成・採用に関する各種調査・情報提供サービス</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-accentCyan text-[0.5rem] mt-[0.35rem] shrink-0"><i class="fa-solid fa-circle"></i></span>
+                                <span>有料職業紹介事業及び労働者派遣事業</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-accentCyan text-[0.5rem] mt-[0.35rem] shrink-0"><i class="fa-solid fa-circle"></i></span>
+                                <span>上記各号に関する総合コンサルティング業・付帯関連事業</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     FOOTER
+======================================================== -->
+<footer class="relative bg-darkBg border-t border-white/5 py-14 overflow-hidden">
+    <!-- Subtle glow -->
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[40rem] h-32 bg-accentCyan/4 rounded-full blur-[80px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
+
+            <!-- Logo -->
+            <a href="#hero" class="flex items-center gap-3 group" aria-label="CREGG ホームへ">
+                <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
+                    <svg class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:rotate-[180deg]"
+                         viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,8 92,32 92,78 50,96 8,78 8,32"
+                                 stroke="url(#footerG)" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="footerG" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00E5FF"/>
+                                <stop offset="100%" stop-color="#00FFA3"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="relative z-10 text-white font-black text-sm leading-none">C</span>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="text-white font-extrabold tracking-[0.18em] text-sm">CREGG</span>
+                    <span class="text-[7px] text-slate-600 tracking-[0.22em] mt-[3px]">CO-CREATION GROUP</span>
+                </div>
+            </a>
+
+            <!-- Nav links -->
+            <nav class="flex flex-wrap justify-center gap-6 text-xs text-slate-500 font-medium tracking-[0.1em]">
+                <a href="#hero"     class="hover:text-accentCyan transition-colors duration-300">HOME</a>
+                <a href="#vision"   class="hover:text-accentCyan transition-colors duration-300">VISION</a>
+                <a href="#services" class="hover:text-accentCyan transition-colors duration-300">SERVICES</a>
+                <a href="#company"  class="hover:text-accentCyan transition-colors duration-300">COMPANY</a>
+            </nav>
+        </div>
+
+        <div class="gradient-line mb-8"></div>
+
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-[0.7rem] text-slate-600">
+            <p>&copy; 2026 CREGG Inc. All Rights Reserved.</p>
+            <p class="tracking-[0.2em] uppercase">Creative &amp; System Engineering</p>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- ========================================================
+     SCRIPTS
+======================================================== -->
+<script>
+    /* ---- Mobile navigation ---- */
+    const menuBtn  = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    let menuOpen = false;
+
+    function toggleMenu(open) {
+        menuOpen = open;
+        if (open) {
+            mobileMenu.classList.add('open');
+            menuIcon.className = 'fa-solid fa-xmark text-xl';
+            menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+            mobileMenu.classList.remove('open');
+            menuIcon.className = 'fa-solid fa-bars text-xl';
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    menuBtn.addEventListener('click', () => toggleMenu(!menuOpen));
+    mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+    /* ---- Header scroll effect ---- */
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) {
+            header.style.boxShadow = '0 4px 40px rgba(0,0,0,0.5)';
+            header.style.borderBottomColor = 'rgba(255,255,255,0.05)';
+        } else {
+            header.style.boxShadow = 'none';
+            header.style.borderBottomColor = 'transparent';
+        }
+    }, { passive: true });
+
+    /* ---- Scroll reveal ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+    function runReveal() {
+        const vh = window.innerHeight;
+        revealEls.forEach(el => {
+            if (el.getBoundingClientRect().top < vh - 100) {
+                el.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', runReveal, { passive: true });
+    window.addEventListener('load', runReveal);
+
+    /* ---- Hero canvas network ---- */
+    const canvas = document.getElementById('hero-canvas');
+    const ctx    = canvas.getContext('2d');
+    let particles = [];
+    const mouse = { x: null, y: null, radius: 160 };
+
+    function resizeCanvas() {
+        canvas.width  = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+        initParticles();
+    }
+
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener('mousemove', e => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x  = Math.random() * canvas.width;
+            this.y  = Math.random() * canvas.height;
+            this.sz = Math.random() * 1.8 + 0.6;
+            this.vx = (Math.random() - 0.5) * 0.7;
+            this.vy = (Math.random() - 0.5) * 0.7;
+            this.color = Math.random() > 0.55 ? '#00E5FF' : (Math.random() > 0.5 ? '#4D8EFF' : '#9B6DFF');
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0 || this.x > canvas.width)  this.vx *= -1;
+            if (this.y < 0 || this.y > canvas.height)  this.vy *= -1;
+            if (mouse.x != null) {
+                const dx = mouse.x - this.x, dy = mouse.y - this.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < mouse.radius) {
+                    const f = (mouse.radius - dist) / mouse.radius;
+                    this.x -= dx * f * 0.025;
+                    this.y -= dy * f * 0.025;
+                }
+            }
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.sz, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+    }
+
+    function initParticles() {
+        particles = [];
+        const count = Math.min(Math.floor((canvas.width * canvas.height) / 10000), 110);
+        for (let i = 0; i < count; i++) particles.push(new Particle());
+    }
+
+    function connectParticles() {
+        const maxDist = 120;
+        for (let a = 0; a < particles.length; a++) {
+            for (let b = a + 1; b < particles.length; b++) {
+                const dx = particles[a].x - particles[b].x;
+                const dy = particles[a].y - particles[b].y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < maxDist) {
+                    ctx.strokeStyle = `rgba(0,229,255,${(1 - dist / maxDist) * 0.12})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[a].x, particles[a].y);
+                    ctx.lineTo(particles[b].x, particles[b].y);
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        connectParticles();
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('load', () => {
+        resizeCanvas();
+        animate();
+        runReveal();
+    });
+</script>
+</body>
+</html>
